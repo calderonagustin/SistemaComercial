@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Usuarios - Index</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'usuarios/estilos.css' %}">
+</head>
+<body>
+
+   <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <h1>Módulo de Usuarios - Index</h1>
+            
+            <form method="GET" class="d-flex gap-2" style="max-width: 400px; flex-content: 1;">
+                <input type="text" name="buscar" class="form-control" placeholder="Buscar por nombre, apellido o DNI..." value="{{ busqueda }}">
+                <button type="submit" class="btn btn-secondary">
+                    <i class="bi bi-search"></i>
+                </button>
+                {% if busqueda %}
+                    <a href="{% url 'empleado_list' %}" class="btn btn-outline-danger">Limpiar</a>
+                {% endif %}
+            </form>
+
+            <a href="{% url 'empleado_create' %}" class="btn btn-primary">+ Nuevo Empleado</a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Lista de Empleados Registrados</h5>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle">
+                        <thead class="table-custom-dark">
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>DNI</th>
+                                <th>Cargo</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                                <th>Sucursal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for empleado in empleados %}
+                            <tr>
+                                <td>{{ empleado.apellido }}, {{ empleado.nombre }}</td>
+                                <td>{{ empleado.dni }}</td>
+                                <td>{{ empleado.cargo }}</td>
+                                <td>{{ empleado.telefono|default:"-" }}</td>
+                                <td>{{ empleado.rol.nombre }}</td>
+                                <td>{{ empleado.sucursal.nombre }}</td>
+                                <td>
+                                    <a href="{% url 'empleado_update' empleado.pk %}" class="btn btn-warning btn-sm">
+                                        <i class="bi bi-pencil-square"></i> Editar
+                                    </a>
+                                    <a href="{% url 'empleado_delete' empleado.pk %}" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Borrar
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">No hay empleados registrados en el sistema todavía.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div> </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
